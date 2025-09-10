@@ -1,0 +1,600 @@
+:root {
+    --bg: #0a0b1a;
+    --bg-2: #0f1026;
+    --ink: #e6e6f0;
+    --muted: #b7b9d6;
+    --brand: #a37cf0;
+    --brand-2: #5dd3f3;
+    --accent: #ffd166;
+    --ok: #22c55e;
+    --danger: #ef4444;
+    --card: #141532;
+    --border: #23244a;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, var(--bg), var(--bg-2));
+    color: var(--ink);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Container and Sections */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px
+}
+
+.section {
+    padding: 64px 0
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+    font-family: Cinzel, serif;
+    margin: 0 0 12px
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 44px)
+}
+
+h2 {
+    font-size: clamp(22px, 3vw, 32px)
+}
+
+h3 {
+    font-size: clamp(18px, 2.5vw, 24px)
+}
+
+p {
+    margin: 0 0 12px;
+    color: var(--muted)
+}
+
+a {
+    text-decoration: none;
+    color: var(--brand-2)
+}
+
+ul {
+    padding-left: 18px;
+    margin: 0 0 10px
+}
+
+/* Header bar: solid separated from hero */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10, 11, 26, 0.92);
+    backdrop-filter: saturate(120%) blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+/* Nav contains and spacing */
+.nav-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.logo,
+.nav {
+    min-width: 0;
+}
+
+.logo {
+    flex: 1 1 auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.nav a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    margin: 0;
+    color: var(--ink);
+    opacity: 0.9;
+}
+
+.nav a:hover {
+    opacity: 1;
+    color: var(--brand-2);
+}
+
+/* Brand logo */
+.logo-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(100% 100% at 30% 30%, var(--brand), #6b46c1);
+    color: white;
+    font-weight: 700;
+    position: relative;
+    isolation: isolate;
+}
+
+.logo-mark::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(163, 124, 240, 0.4), transparent 60%);
+    z-index: -1;
+    filter: blur(6px);
+    animation: ringPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+    0% {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.65;
+        transform: scale(1.06);
+    }
+
+    100% {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+}
+
+.logo-text {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* Hero wrapper: background and twinkle */
+/* .hero-wrap {
+    position: relative;
+    background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(163, 124, 240, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(10, 11, 26, 0.55), rgba(10, 11, 26, 0.80)),
+        url("../images/astro_hero.png") center/cover no-repeat;
+    animation: heroPan 60s linear infinite;
+    .hero {
+            padding: 96px 0 80px 0;
+            /* Top and bottom padding, adjust as you need */
+        }
+} */
+
+/* .hero-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #ffffffa8 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 30% 60%, #ffffff9c 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 70% 30%, #ffffff88 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 85% 70%, #ffffff88 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 20% 80%, #ffffff7a 50%, transparent 51%);
+    animation: twinkle 3.8s ease-in-out infinite alternate;
+    opacity: 0.8;
+    mix-blend-mode: screen;
+} */
+/* 
+@keyframes heroPan {
+    0% {
+        background-position: center, center, 50% 50%;
+    }
+
+    50% {
+        background-position: center, center, 48% 52%;
+    }
+
+    100% {
+        background-position: center, center, 50% 50%;
+    }
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.35;
+        filter: brightness(0.9);
+    }
+
+    50% {
+        opacity: 0.8;
+        filter: brightness(1.3);
+    }
+
+    100% {
+        opacity: 0.5;
+        filter: brightness(1.0);
+    }
+} */
+
+
+
+
+
+/* New one */
+.hero-wrap {
+    position: relative;
+    background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(163, 124, 240, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(10, 11, 26, 0.55), rgba(10, 11, 26, 0.80)),
+        url("../images/astro_hero.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    /* Show full image without cropping */
+
+    animation: heroPan 60s linear infinite;
+    overflow: hidden;
+}
+
+/* Padding on hero content */
+.hero {
+    padding: 96px 0 80px 0;
+    position: relative;
+    /* For stacking context */
+}
+
+/* Rotation animation - rotate the background image layer */
+@keyframes heroRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Create a rotating pseudo-element for just the background image */
+.hero-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../images/astro_hero.png") center/contain no-repeat;
+    opacity: 0.2;
+    /* subtle overlay */
+    animation: heroRotate 120s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Adjust the hero-wrap background to remove astro_hero.png as it's now on ::before */
+.hero-wrap {
+    background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(163, 124, 240, 0.08), transparent 60%),
+        linear-gradient(180deg, rgba(10, 11, 26, 0.55), rgba(10, 11, 26, 0.80));
+}
+
+
+
+/* Hero text styles */
+.hero {
+    padding: 42px 0 24px;
+    text-align: center;
+    position: relative;
+}
+
+.hero h1,
+.hero p {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 8px auto 0;
+}
+
+.hero-cta {
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mini {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Sections styling */
+.features li {
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.card-dark {
+    background: linear-gradient(180deg, rgba(20, 21, 50, 0.8), rgba(20, 21, 50, 0.6));
+    border: 1px solid var(--border);
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.text-link {
+    color: var(--accent);
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.highlight {
+    background: linear-gradient(180deg, rgba(163, 124, 240, 0.08), rgba(93, 211, 243, 0.05));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.workshop-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .workshop-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.checklist li {
+    margin: 6px 0;
+    padding-left: 28px;
+    position: relative;
+}
+
+.checklist li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.price {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.price .curr {
+    margin-right: 4px;
+}
+
+.note {
+    color: var(--muted);
+}
+
+.subscribe-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.subscribe-form label {
+    font-weight: 600;
+}
+
+.subscribe-form input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0b0c20;
+    color: var(--ink);
+}
+
+.subscribe-form input:focus {
+    outline: 2px solid var(--brand-2);
+}
+
+.form-status {
+    min-height: 18px;
+    font-size: 13px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: #0b0c20;
+    font-weight: 700;
+    background: #fff;
+}
+
+.btn.primary {
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    color: #0a0b1a;
+    box-shadow: 0 0 0 rgba(163, 124, 240, 0);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn.primary:hover {
+    box-shadow: 0 8px 26px rgba(163, 124, 240, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn.secondary {
+    background: #22264a;
+    color: #fff;
+    border-color: #394071;
+}
+
+.btn.ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: #fff;
+}
+
+.btn.whats {
+    background: #25d366;
+    color: #0a0b1a;
+}
+
+.btn.full {
+    width: 100%;
+}
+
+.btn:hover {
+    filter: brightness(1.05);
+}
+
+/* Testimonials */
+.testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.quote {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    font-style: italic;
+}
+
+.quote cite {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-style: normal;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 800px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.legal {
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+    padding-top: 12px;
+    color: var(--muted);
+}
+
+/* Constellation background utility */
+.constellation-bg {
+    position: relative;
+    isolation: isolate;
+}
+
+.constellation-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(10, 11, 26, 0), rgba(10, 11, 26, 0.06)),
+        url("../images/constellation_bg.png") center/700px repeat;
+    opacity: 0.35;
+    pointer-events: none;
+    filter: contrast(110%) brightness(100%);
+    animation: tileDrift 120s linear infinite;
+}
+
+@keyframes tileDrift {
+    0% {
+        background-position: center, 50% 50%;
+    }
+
+    50% {
+        background-position: center, 47% 53%;
+    }
+
+    100% {
+        background-position: center, 50% 50%;
+    }
+}
+
+/* Spark particles container (HTML must include <div id="sparkLayer" class="spark-layer"></div> inside .hero-wrap) */
+.spark-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.spark {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.7);
+    will-change: transform, opacity;
+    opacity: 0.75;
+}
